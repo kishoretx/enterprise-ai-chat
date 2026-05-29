@@ -1,0 +1,76 @@
+# =========================
+# Java / Spring Boot
+# =========================
+*.class
+*.log
+
+# Spring Boot JAR/WAR
+target/
+*.jar
+*.war
+*.ear
+
+# Spring Boot generated files
+application-local.yml
+application-dev.yml
+
+# H2 database files (if using file mode)
+*.mv.db
+*.trace.db
+data/
+
+# =========================
+# Maven
+# =========================
+.mvn/
+mvnw
+mvnw.cmd
+
+# Maven build output
+target/
+
+# =========================
+# IntelliJ IDEA
+# =========================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# =========================
+# Eclipse
+# =========================
+.project
+.classpath
+.settings/
+
+# =========================
+# VS Code
+# =========================
+.vscode/
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+*.env
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.swp
+*.bak
