@@ -1,6 +1,6 @@
 llm:
   base-url: https://apim-fsbu-llm-api.azure-api.net/llms/openai/v1
-  api-key: 9a32e56c41be41d9af4a9ddd3f028ab6
+  api-key: <put-your-api-key-here>
   model: gpt-5.1
 
 spring:
