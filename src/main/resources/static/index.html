@@ -3,6 +3,9 @@
 <head>
     <title>AI Chat</title>
 
+    <!-- Markdown parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
     <style>
         body {
             margin: 0;
@@ -69,6 +72,7 @@
             border-radius: 10px;
             line-height: 1.6;
             font-size: 15px;
+            white-space: pre-wrap;
         }
 
         .user .bubble {
@@ -78,6 +82,45 @@
 
         .assistant .bubble {
             background: #444654;
+        }
+
+        /* Markdown styling */
+        .bubble p {
+            margin: 8px 0;
+        }
+
+        .bubble pre {
+            background: #1e1e1e;
+            padding: 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .bubble code {
+            font-family: Consolas, monospace;
+            color: #00ff9d;
+        }
+
+        .bubble ul,
+        .bubble ol {
+            padding-left: 20px;
+        }
+
+        .bubble h1,
+        .bubble h2,
+        .bubble h3 {
+            margin: 10px 0;
+        }
+
+        .bubble table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .bubble th,
+        .bubble td {
+            border: 1px solid #666;
+            padding: 6px;
         }
 
         /* Input area */
@@ -157,7 +200,12 @@
 
         const bubble = document.createElement("div");
         bubble.className = "bubble";
-        bubble.innerText = text;
+
+        if (role === "assistant") {
+            bubble.innerHTML = marked.parse(text);
+        } else {
+            bubble.innerText = text;
+        }
 
         div.appendChild(bubble);
         messagesDiv.appendChild(div);
@@ -172,11 +220,11 @@
         addMessage(text, "user");
         input.value = "";
 
-        // typing indicator
         const typingDiv = document.createElement("div");
         typingDiv.className = "message assistant";
         typingDiv.innerHTML = "<div class='bubble typing'>AI is typing...</div>";
         messagesDiv.appendChild(typingDiv);
+
         messagesDiv.scrollTop = messagesDiv.scrollHeight;
 
         try {
@@ -196,7 +244,6 @@
         }
     }
 
-    // Enter key support
     input.addEventListener("keypress", function(e) {
         if (e.key === "Enter") send();
     });

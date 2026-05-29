@@ -1,7 +1,10 @@
 package com.example.app;
 
-import org.springframework.boot.*;
-import org.springframework.boot.autoconfigure.*;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+
 import java.awt.Desktop;
 import java.net.URI;
 
@@ -10,11 +13,14 @@ public class Application {
 
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);
+    }
 
+    @EventListener(ApplicationReadyEvent.class)
+    public void openChrome() {
         try {
-            if (Desktop.isDesktopSupported()) {
-                Desktop.getDesktop().browse(new URI("http://localhost:8080"));
-            }
+            Runtime.getRuntime().exec(
+                    "cmd /c start chrome http://localhost:8080"
+            );
         } catch (Exception e) {
             e.printStackTrace();
         }
